@@ -1,9 +1,14 @@
 import cors from "cors";
+import dotenv from "dotenv"
 import express from "express";
 import pool from "./config/db.js"
 import todoRoute from "./routes/todoRoutes.js"
 
+dotenv.config()
+
 const app = express();
+
+const port = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use(cors({
@@ -17,10 +22,10 @@ app.get('/', (_, res) => {
 	res.send("The backend is running!👌")
 })
 
-app.listen(5000, async () => {
+app.listen(port, async () => {
 
-	console.log("The app is running at port 5000");
-	const client = await pool.connect();
+	console.log(`The app is running at port ${port}`);
+	await pool.connect();
 	console.log("PG connected successfully!👍");
 
 })
