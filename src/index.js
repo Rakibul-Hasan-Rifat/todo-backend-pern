@@ -12,7 +12,7 @@ const port = process.env.PORT || 5000;
 
 app.use(express.json());
 app.use(cors({
-	origin: ['https://todo-frontend-pern.onrender.com/'], 
+	origin: ['https://todo-frontend-pern.onrender.com'], 
 	credentials: true
 }));
 
